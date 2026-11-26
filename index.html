@@ -1,20 +1,5 @@
-<!doctype html>
-<html lang="de">
-<head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eYFy55G5dl+2ECWDQVw4VXaj9ePsWSBmU01UVcA6eB0=' 'sha256-5EDkrP4B+TQo0pkHY5cowZkeQfPLfyttLltlc2oGzXc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#06100B">
-<meta name="color-scheme" content="light dark">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="Mahlzeit: Kalorien, Makros, Getränke und Gesundheits-Score mit Ernährungs-KI.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<script src="config.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
 <title>Mahlzeit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +10,7 @@
   color-scheme:dark;
   --bg:#06100B; --surface:#0E1813; --surface2:#15231C; --surface3:#1B2C23; --ink:#EAF3EE; --muted:#93A79C; --line:#21322A;
   --accent:#4FD1A5; --accent2:#38B6D0; --accent-ink:#03140D; --accent-soft:#12302A;
-  --grad:linear-gradient(135deg,#62E8B8 0%,#37B9CF 100%);
+  --grad:linear-gradient(135deg,#7CEFA0 0%,#FFD166 100%);
   --protein:#8E9BFF; --carb:#F0BD4A; --fat:#FF8B73; --over:#FF8B73; --water:#5CC8FF;
   --s5:#5EE6B4; --s4:#B4DB5C; --s3:#F0BD4A; --s2:#FF9F5A; --s1:#FF7A6B;
   --body1:#8AA597; --body2:#3F5A4C;
@@ -1327,6 +1312,12 @@ html,body{overflow-x:clip}
 .bd-eg{width:190px;margin:0 auto 14px}
 .bd-eg svg{width:100%;height:auto;overflow:visible}
 .bd-tx{color:var(--muted);margin-bottom:18px;line-height:1.4}
+
+.offrow{gap:10px}
+.offchk{flex:none;width:21px;height:21px;border-radius:50%;background:#2f80ed;color:#fff;font-size:.65rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.offmain{flex:1;min-width:0}
+.offmain b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.offadd{flex:none;width:30px;height:30px;border-radius:50%;background:var(--grad);color:var(--accent-ink);font-size:1.15rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;line-height:1}
 </style>
 
 <div id="app"></div>
@@ -1430,7 +1421,7 @@ var FEATHERS=[['Alphonso','#F2B21E','#E8572A','#B8760A'],['Tommy Atkins','#E7A12
 function egDef(){return {name:'Mango',feat:0,head:'none',face:'none',top:'none',neck:'none',bg:'none',slot:'feat',c:{head:'#E5484D',face:'#2B323D',top:'#2F6BFF',neck:'#F2B51C',bg:'#4FD1A5'}}}
 var PREMIUM_CODE='42310',PREMIUM_PRICE='2,99 €';
 var S={theme:'light',guideSeen:false,tchanges:0,arena:null,view:'welcome',premium:true,train:{step:0,goal:null,place:null,equip:[],days:null,dur:null,exp:null,split:{},avoid:[],q:'',done:false},prev:'welcome',step:0,done:false,day:keyOf(today(0)),plans:{},log:{},tg:{},recipes:[],seenWeek:'',weekAI:{},
-  p:{uname:'',phok:false,camok:false,goal:null,sex:null,age:'',bd:'',bm:'',by:'',weight:'',height:'',bfIdx:null,activity:null,meals:null,biggest:null,perMonth:2,diet:'Alles',intol:[],cuis:[],effort:'normal',likes:'',dislikes:'',tw:'',sport:null,breakfast:[],orders:null,aims:[],challenge:[],focus:[],motiv:[],track:[],pfreq:null,guide:null},
+  p:{uname:'',phok:false,camok:false,goal:null,sex:null,age:'',bd:'',bm:'',by:'',weight:'',height:'',bfIdx:null,activity:null,meals:null,biggest:null,perMonth:2,diet:'Alles',intol:[],cuis:[],effort:'normal',likes:'',dislikes:'',tw:'',sport:null,breakfast:[],orders:null,aims:[],challenge:[],focus:[],motiv:[],track:[],pfreq:null,guide:null,photo:''},
   eagle:egDef(),aichat:{msgs:[],busy:false},hist:{metric:'k',range:90,table:false,opened:{}},
   gen:{busy:false,key:null,dishes:[],err:'',ctl:null,swap:null,wbusy:''},tplan:null,tdone:{},wlog:{},w0:'',hview:'food',wmsg:'',tlog:{},tday:null,twk:0,tview:'plan',tsel:null,tgen:{busy:false,total:0,done:0,fail:0,err:''},recs:[],rk:{ex:'',kg:'',rp:'',msg:'',busy:false},sheet:null};
 
@@ -1438,6 +1429,28 @@ function load(){S.premium=true;try{var r=JSON.parse(localStorage.getItem(KEY)||l
   if(r.eagle){var d=egDef(),e=r.eagle;S.eagle=Object.assign(d,e);S.eagle.c=Object.assign(d.c,e.c||{});if(!(S.eagle.feat>=0&&S.eagle.feat<FEATHERS.length))S.eagle.feat=0;if(S.eagle.slot==='feat'||S.eagle.slot==='bg'||['head','face','top','neck'].indexOf(S.eagle.slot)<0)S.eagle.slot='feat'}
   if(r.aichat&&Array.isArray(r.aichat.msgs))S.aichat.msgs=r.aichat.msgs.slice(-40);
   var t=keyOf(today(0));Object.keys(S.plans).forEach(function(k){if(k<t)delete S.plans[k]});if(r.friends)S.friends=r.friends;if(S.done&&(+r.obv||0)<ONBOARD_V){S.done=false;S.step=0;S.view='wizard'}if(S.done)S.view='result';else if(r.step>0||r.started)S.view='wizard'}}catch(e){}}
+function backupRaw(){save();try{return localStorage.getItem(KEY)||'{}'}catch(e){return '{}'}}
+function exportBackup(){
+  try{
+    var raw=backupRaw(),blob=new Blob([raw],{type:'application/json'}),url=URL.createObjectURL(blob);
+    var d=new Date(),pad=function(n){return (n<10?'0':'')+n},fn='mahlzeit-sicherung-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.json';
+    var a=document.createElement('a');a.href=url;a.download=fn;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url)},4000);toast('Sicherung heruntergeladen.');
+  }catch(e){toast('Das hat nicht geklappt.')}
+}
+function importBackupFile(file){
+  if(!file)return;var rd=new FileReader();
+  rd.onload=function(){
+    var txt=String(rd.result||''),ok=false,o=null;
+    try{o=JSON.parse(txt);ok=!!(o&&typeof o==='object'&&o.p)}catch(e){ok=false}
+    if(!ok){toast('Diese Datei sieht nicht nach einer Mahlzeit-Sicherung aus.');return}
+    if(!window.confirm('Alle Daten auf diesem Gerät werden durch diese Sicherung ersetzt. Fortfahren?'))return;
+    try{localStorage.setItem(KEY,txt)}catch(e){toast('Das hat nicht geklappt.');return}
+    location.reload();
+  };
+  rd.onerror=function(){toast('Die Datei konnte nicht gelesen werden.')};
+  rd.readAsText(file);
+}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({obv:ONBOARD_V,premium:S.premium,train:S.train,tplan:S.tplan,tdone:S.tdone,tlog:S.tlog,recs:S.recs,wlog:S.wlog,w0:S.w0,vidShown:S.vidShown||0,theme:S.theme,guideSeen:S.guideSeen,tchanges:S.tchanges||0,arena:S.arena,friends:S.friends,tview:S.tview,p:S.p,done:S.done,step:S.step,plans:S.plans,log:S.log,tg:S.tg,recipes:S.recipes,eagle:S.eagle,seenWeek:S.seenWeek,weekAI:S.weekAI,aichat:{msgs:S.aichat.msgs.slice(-40)},started:S.view==='wizard'}))}catch(e){}}
 
 /* ---------- Berechnung ---------- */
@@ -2005,7 +2018,23 @@ function topbar(o){
 function tabbar(){
   return '<nav class="tabbar" aria-label="Hauptmenü">'+TABS.map(function(t){return '<button type="button" data-act="nav" data-v="'+t[0]+'" class="'+(S.view===t[0]||(t[0]==='arena'&&S.view==='game')?'on':'')+'"'+(S.view===t[0]?' aria-current="page"':'')+'>'+t[2]+'<span>'+t[1]+((t[0]==='ai')&&!S.premium?'<i class="lk">'+I.lock+'</i>':'')+'</span></button>'}).join('')+'</nav>';
 }
-function go(v){if(v==='ai')aiBdayCheck();S.view=v;save();render();window.scrollTo(0,0)}
+function weekStatsLocal(){
+  var sumK=0,cnt=0,trainDays=0;
+  for(var i=0;i<7;i++){var k=keyOf(today(-i));var st=dayStats(S.log[k]||[]);if(st.n>0){sumK+=st.k;cnt++}if(S.tdone&&S.tdone[k])trainDays++}
+  var c;try{c=calc(S.p,S.p.perMonth)}catch(e){c={target:2000}}
+  return {avgK:cnt?Math.round(sumK/cnt):0,target:Math.round(c.target||0),trainDays:trainDays,daysLogged:cnt};
+}
+function weekMsgLocal(){
+  var w=weekStatsLocal();
+  if(!w.daysLogged)return '📅 Diese Woche: Du hast noch nichts eingetragen. Trag ein, was du isst, dann kann ich dir freitags eine Rückmeldung geben.';
+  var diff=w.avgK-w.target,cmp=Math.abs(diff)<=150?'ziemlich genau auf deinem Ziel':(diff>0?'im Schnitt etwa '+Math.round(diff)+' kcal über deinem Ziel':'im Schnitt etwa '+Math.round(-diff)+' kcal unter deinem Ziel');
+  return '📅 Deine Woche: An '+w.daysLogged+' von 7 Tagen eingetragen, im Schnitt '+w.avgK+' kcal (Ziel '+w.target+'). Du lagst '+cmp+'. Trainiert hast du an '+w.trainDays+' Tag'+(w.trainDays===1?'':'en')+'.';
+}
+function weekAiCheckLocal(){
+  if(new Date().getDay()!==5)return;var wk=keyOf(today(0));if(S.p.weekMsgKey===wk)return;
+  S.p.weekMsgKey=wk;S.aichat.msgs.push({role:'a',text:weekMsgLocal(),logged:[]});S.aichat.msgs=S.aichat.msgs.slice(-40);save();
+}
+function go(v){if(v==='ai'){aiBdayCheck();weekAiCheckLocal()}S.view=v;save();render();window.scrollTo(0,0)}
 function render(){
   var y=window.scrollY;
   try{arTick()}catch(e){}
@@ -2055,7 +2084,7 @@ function renderEagle(){
   if(S.egArts)arts='<div class="arts"><div class="wlabel">Name</div><input class="text" id="egname" type="text" maxlength="14" value="'+esc(E.name)+'" aria-label="Name deiner Mango" placeholder="Name"><div class="wlabel">Looks</div><div class="looks">'+EG_LOOKS.map(function(l,i){return '<button type="button" class="chip" data-act="eglook" data-v="'+i+'">'+l[0]+'</button>'}).join('')+'<button type="button" class="chip" data-act="egrand">Zufällig</button></div></div>';
   app.innerHTML=(S.done?topbar({gear:true}):topbar({tabs:true}))+
    '<div class="wardrobe">'+scene+'<div class="gbtns"><button type="button" class="gb" data-act="openshop"><span class="gi">'+I.star+'</span><b>Shop</b></button><button type="button" class="gb'+(S.egArts?' on':'')+'" data-act="egarts" aria-expanded="'+!!S.egArts+'"><span class="gi">'+I.bird+'</span><b>Meine Artikel</b></button></div>'+arts+
-   '<p class="hint" style="margin-top:14px">Deine Mango wird automatisch gespeichert. Mit jedem Eintrag steigt ihr Level.</p></div>';
+   '</div>';
 }
 
 function ring(size,stroke,frac,color){
@@ -2083,7 +2112,7 @@ function renderResult(){
   }).join('');
   var sb=st.score==null?null:band(st.score),wk=newWeek();
   app.innerHTML=topbar({gear:true})+
-  '<div class="pg-h"><div><h1>Heute</h1><small>'+new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})+'</small></div></div>'+notifCard()+geoCard()+friendsTodayCard()+
+  '<div class="pg-h"><div><h1>Heute</h1><small>'+new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})+'</small></div></div>'+notifCard()+geoCard()+weighReminderCard()+friendsTodayCard()+
   '<div class="dayq"><span class="dql" aria-hidden="true">'+I.leaf+'</span><p>'+esc(dayQuote())+'</p></div>'+streakCard()+
   '<section class="card ringcard"><div class="ringbox" style="width:190px;height:190px">'+ring(190,15,sm.k/c.target,over?'var(--over)':'grad')+'<div class="rc'+(over?' over':'')+'"><small>'+(over?'über dem Ziel':'noch übrig')+'</small><b>'+fmt(Math.abs(left))+'</b><small>kcal</small><span>Gegessen '+fmt(sm.k)+' · Ziel '+fmt(c.target)+'</span></div></div>'+
   '<div class="minis">'+mini('Protein',sm.p,c.P,'var(--protein)')+mini('Fett',sm.f,c.F,'var(--fat)')+mini('Carbs',sm.c,c.C,'var(--carb)')+'</div>'+
@@ -2381,6 +2410,8 @@ async function aiSend(text){
   ch.msgs=ch.msgs.slice(-40);save();if(S.view==='ai')renderAILog();
   if(r.shop){var msg=ch.msgs[ch.msgs.length-1];ch.busy=true;if(S.view==='ai')renderAILog();
     shopFind(r.shop.item).then(function(t){msg.text=t}).catch(function(e){msg.text=e&&e.text?e.text:'Das hat nicht geklappt. Versuche es später noch einmal.'}).then(function(){ch.busy=false;save();if(S.view==='ai')renderAILog()})}
+  if(r.cityShop){var msgCs=ch.msgs[ch.msgs.length-1];ch.busy=true;if(S.view==='ai')renderAILog();
+    shopFindCity(r.cityShop.city,r.cityShop.item).then(function(t){msgCs.text=t}).catch(function(e){msgCs.text=e&&e.text?e.text:'Das hat nicht geklappt. Versuche es später noch einmal.'}).then(function(){ch.busy=false;save();if(S.view==='ai')renderAILog()})}
   if(r.stats){var msg=ch.msgs[ch.msgs.length-1];ch.busy=true;if(S.view==='ai')renderAILog();
     goalStats().then(function(t){msg.text=t}).catch(function(e){msg.text=e&&e.text?e.text:'Das hat nicht geklappt.'}).then(function(){ch.busy=false;save();if(S.view==='ai')renderAILog()})}
 }
@@ -3089,6 +3120,8 @@ function poolFor(m){
   if(p.length<4&&mx<3)p=base.filter(function(e){return e.lv<=mx+1});
   if(p.length<3)p=base;
   if(p.length<3&&S.train.place==='gym')p=EXLIB.filter(function(e){return e.m===m&&e.eq==='n'&&!avoidHit(e.n)&&e.lv<=mx+1}).concat(p);
+  if(!p.length)p=EXLIB.filter(function(e){return e.m===m&&eq.indexOf(e.eq)>-1});
+  if(!p.length)p=EXLIB.filter(function(e){return e.m===m});
   return p;
 }
 function durRange(){var d=S.train.dur;return d==='20-30'?[20,30]:d==='30-45'?[30,45]:d==='45-60'?[45,60]:d==='60-90'?[60,90]:[90,120]}
@@ -3218,6 +3251,7 @@ function localSession(dk){
   var cardio=null;
   if(tg.cardio){var cp=poolFor('cardio').slice().sort(function(a,b){return a.lv-b.lv})[0];
     if(cp)cardio={n:cp.n,min:tg.cardioMin||20,ints:'Zone 2, Puls '+z.z2[0]+' bis '+z.z2[1],aufbau:'Gleichmäßiges Tempo, bei dem du dich noch unterhalten kannst.'}}
+  if(!ex.length&&tg.str.length){tg.str.forEach(function(m){var any=EXLIB.filter(function(e){return e.m===m}).sort(function(a,b){return a.lv-b.lv})[0];if(any)ex.push({n:any.n,m:any.m,sets:3,wdh:exWdh(any.n,wdh),rir:T.exp==='anfaenger'?3:2,pause:90,tempo:'2 s ab, 1 s hoch',tipp:'Saubere Technik, kontrollierte Bewegung, Atmung gleichmäßig.',warum:'Geprüfte Standardübung für diese Muskelgruppe.'})})}
   if(!ex.length&&!cardio)return null;
   var s={d:dk,titel:musOf(dk).map(musName).join(' + '),fokus:'Saubere Ausführung und langsame Steigerung.',warm:['3 bis 5 Minuten lockeres Bewegen (Gehen, Armkreisen, Hüftkreisen)','1 leichter Aufwärmsatz der ersten Übung'],ex:ex,cardio:cardio,cool:'Ruhig auslaufen und 3 Minuten dehnen.',local:true};
   trimSession(s,durRange()[1]);s.min=sessMin(s);s.kcal=sessKcal(s);return s;
@@ -3300,7 +3334,7 @@ function dayView(dk){
   var pl=S.tplan,d=dateOfDay(dk),key=keyOf(d),v=(S.train.split||{})[dk]||[],rest=v.indexOf('rest')>-1,s=pl.sessions[dk],fut=key>keyOf(today(0)),lg=S.tlog[key]||{};
   var h='<div class="dayv"><div class="dv-t"><b>'+esc(dayName(dk))+'</b><small>'+d.getDate()+'. '+d.toLocaleDateString('de-DE',{month:'long'})+(key===keyOf(today(0))?' · heute':'')+'</small></div>';
   if(rest)return h+'<div class="card"><p class="sub" style="margin:0">Ruhetag. Heute wächst dein Körper. Schlafe genug und bewege dich locker, wenn du magst.</p></div></div>';
-  if(!s)return h+'<div class="card"><p class="sub" style="margin:0 0 10px">Für diesen Tag fehlt noch eine Einheit im Plan.</p><button type="button" class="btn full" data-act="xeself">Selbst zusammenstellen</button></div></div>';
+  if(!s)return h+'<div class="card"><p class="sub" style="margin:0 0 10px">Für diesen Tag fehlt noch eine Einheit im Plan.'+(S.tgen.err?' Grund: '+esc(S.tgen.err):'')+'</p><button type="button" class="btn full" data-act="genmissing">Jetzt erstellen lassen</button><button type="button" class="btn full" style="margin-top:8px" data-act="xeself">Selbst zusammenstellen</button></div></div>';
   h+='<div class="dhead"><div><small>Trainiert wird</small><b>'+esc(v.map(function(m){return musName(m).replace(/ \(.*\)/,'')}).join(' · '))+'</b></div><div><small>Dauer</small><b>ca. '+s.min+' min</b></div></div>';
   h+='<div class="card dcard">'+(s.titel?'<h3 style="margin:0 0 4px">'+esc(s.titel)+'</h3>':'')+(s.fokus?'<p class="sub" style="margin:0 0 6px">'+esc(s.fokus)+'</p>':'')+(s.warm.length?'<h4 class="sh">Aufwärmen · ca. '+(s.ex.length?WARM:5)+' min</h4><ul class="plain">'+s.warm.map(function(w){return '<li>'+esc(w)+'</li>'}).join('')+'</ul>':'')+'</div>';
   if(XE.dk===dk)return h+editHtml(dk,s)+'</div>';
@@ -3321,7 +3355,7 @@ function dayView(dk){
   var fin=!!S.tdone[key],ts=0,tr=0;Object.keys(lg).forEach(function(n){if(n==='__cardio')return;lg[n].forEach(function(x){ts++;tr+=(+x||0)})});
   h+=fin?'<div class="card fin"><b>Training beendet ✓</b><p class="sub" style="margin:4px 0 12px">'+(ts?ts+' Sätze und '+tr+' Wiederholungen eingetragen. Stark gemacht!':'Gut gemacht!')+'</p><button type="button" class="btn full" data-act="tfinish" data-k="'+key+'">Rückgängig</button></div>'
     :'<button type="button" class="btn pri full finbtn" data-act="tfinish" data-k="'+key+'"'+(fut?' disabled':'')+'>'+(fut?'Noch nicht an der Reihe':'Training beenden')+'</button>';
-  return h+'<p class="hint" style="margin:12px 2px 0">Deine Eingaben werden automatisch gespeichert.</p></div>';
+  return h+'</div>';
 }
 function trainStreak(){
   var pl=S.tplan;if(!pl)return 0;var tk=keyOf(today(0)),n=0;
@@ -3422,15 +3456,18 @@ function trainHeaderSeg(){
 function genCard(){
   var g=S.tgen,T=S.train,tdays=trainDays();
   if(g.busy)return '<div class="card gencard"><h3>Dein Plan wird gebaut</h3><p class="sub">Ich wähle die Übungen aus geprüften Standardübungen und rechne Sätze, Pausen und Zeit aus. Das dauert etwa eine Minute.</p><div class="pbar"><i style="width:'+Math.round(g.done/Math.max(1,g.total)*100)+'%"></i></div><p class="hint" style="margin:8px 0 0">Schritt '+Math.min(g.done+1,g.total)+' von '+g.total+'</p></div>';
-  return '<div class="card gencard"><h3>Trainingsplan erstellen</h3><p class="sub">'+tdays.length+' Trainingstage pro Woche, '+durRange()[0]+' bis '+durRange()[1]+' Minuten, '+(T.place==='gym'?'im Gym':'zuhause')+'. Die KI nutzt nur etablierte Übungen und passt sie an dein Niveau ('+esc(EXPTXT[T.exp].split(' (')[0])+') an.</p>'+(g.err?'<div class="err">'+esc(g.err)+'</div>':'')+'<button type="button" class="btn pri full" style="margin-top:14px" data-act="genplan">Trainingsplan erstellen</button></div>';
+  return '<div class="card gencard"><h3>Trainingsplan erstellen</h3><p class="sub">'+tdays.length+' Trainingstage pro Woche, '+durRange()[0]+' bis '+durRange()[1]+' Minuten, '+(T.place==='gym'?'im Gym':'zuhause')+'. Die KI nutzt nur etablierte Übungen und passt sie an dein Niveau ('+esc(EXPTXT[T.exp].split(' (')[0])+') an.</p>'+(g.err?'<div class="err">'+esc(g.err)+'</div>':'')+'<button type="button" class="btn pri full" style="margin-top:14px" data-act="genplan">Trainingsplan erstellen</button><button type="button" class="btn full" style="margin-top:10px" data-act="ownplanask">Eigenen Plan hochladen</button></div>';
 }
 function renderTrainHome(){
   var pl=S.tplan,g=S.tgen,T=S.train;
   var h=topbar({gear:true})+'<div class="pg-h"><div><h1>Training</h1><small>'+(pl?'Dein laufender Plan':'Dein persönlicher Plan')+'</small></div></div>'+tLimitNote();
+  if(S.ownplan&&S.ownplan.busy){app.innerHTML=topbar({gear:true})+'<div class="pg-h"><div><h1>Training</h1><small>Dein persoenlicher Plan</small></div></div><div class="card gencard"><h3>Ich lese deinen Plan …</h3><p class="sub">Das kann einen Moment dauern.</p></div>';return}
   if(!pl||(g.busy&&!pl.ov&&!Object.keys(pl.sessions).length)){
-    h+=genCard()+profileCard();
+    h+=(S.ownplan&&S.ownplan.err?'<div class="err" style="margin:0 0 12px">'+esc(S.ownplan.err)+'</div>':'')+genCard()+profileCard();
     app.innerHTML=h;return;
   }
+  if(S.ownplan&&S.ownplan.done){h+='<div class="card" style="margin-bottom:14px"><b>Dein Plan wurde übernommen</b>'+(S.ownplan.unklar&&S.ownplan.unklar.length?'<p class="sub" style="margin:6px 0 0">Bei ein paar Sachen war ich mir nicht sicher: '+esc(S.ownplan.unklar.join(' · '))+' Du kannst alles unter „Plan aendern“ noch anpassen.</p>':'')+(S.ownplan.more?'<p class="sub" style="margin:6px 0 0">Dein Foto hatte mehr Tage, als du Trainingstage eingestellt hast - '+S.ownplan.more+' zusaetzliche Tage habe ich nicht uebernommen.</p>':'')+'<button type="button" class="btn sm" style="margin-top:8px" data-act="ownplanhide">Ausblenden</button></div>'}
+  if(S.ownplan&&S.ownplan.err&&!S.ownplan.done){h+='<div class="err" style="margin:0 0 14px">'+esc(S.ownplan.err)+'</div>'}
   h+=trainHeaderSeg();
   if(S.tview==='cal'){h+=calHtml()}
   else{
@@ -3442,7 +3479,7 @@ function renderTrainHome(){
     h+=dayTabs()+dayView(curDay())+rkCard();
     if(pl.ov)h+='<div class="card" style="margin-top:18px"><h3 style="margin:0 0 6px">Dein Plan in Kürze</h3><p class="sub" style="margin:0">'+esc(pl.ov.sum)+'</p></div>';
     h+='<div class="stats"><div class="stat"><small>Trainingstage</small><b>'+have.length+' pro Woche</b><span>'+(7-trainDays().length)+' Ruhetage</span></div><div class="stat"><small>Dauer pro Einheit</small><b>Ø '+avg+' min</b><span>Ziel '+durRange()[0]+' bis '+durRange()[1]+' min</span></div><div class="stat"><small>Verbrauch pro Woche</small><b>ca. '+fmt(kc)+' kcal</b><span>grobe Schätzung</span></div><div class="stat"><small>Puls Zone 2</small><b>'+hrZones().z2[0]+' bis '+hrZones().z2[1]+'</b><span>Schläge pro Minute</span></div></div>';
-    h+='<div class="card"><p class="hint" style="margin:0 0 12px">RIR heißt: Wiederholungen, die du noch in Reserve hättest. Die Übungen stammen aus einer Liste etablierter Standardübungen. Das ersetzt keine persönliche Trainerin und keine ärztliche Beratung. Bei Schmerzen (nicht Muskelbrennen) die Übung abbrechen.</p><div class="ai-tools"><button type="button" class="btn sm" data-act="genplan"'+(g.busy?' disabled':'')+'>'+(S.tconf?'Ja, Plan ersetzen':'Plan neu erstellen')+'</button><button type="button" class="btn sm" data-act="tedit">Antworten ändern</button></div></div>';
+    h+='<div class="card"><p class="hint" style="margin:0 0 12px">RIR heißt: Wiederholungen, die du noch in Reserve hättest. Die Übungen stammen aus einer Liste etablierter Standardübungen. Das ersetzt keine persönliche Trainerin und keine ärztliche Beratung. Bei Schmerzen (nicht Muskelbrennen) die Übung abbrechen.</p><div class="ai-tools"><button type="button" class="btn sm" data-act="genplan"'+(g.busy?' disabled':'')+'>'+(S.tconf?'Ja, Plan ersetzen':'Plan neu erstellen')+'</button><button type="button" class="btn sm" data-act="tedit">Antworten ändern</button><button type="button" class="btn sm" data-act="ownplanask">Eigenen Plan hochladen</button></div></div>';
   }
   app.innerHTML=h;
 }
@@ -3543,7 +3580,11 @@ function xeListHtml(s){
 }
 function editHtml(dk,s){
   if(XE.pick)return xePickHtml(s);
-  var n=s.ex.length,h='<div class="card xe-top"><b>Plan ändern</b><p class="sub" style="margin:2px 0 0">Tausche Übungen, ändere Sätze (höchstens 3) und Wiederholungen oder füge eigene Übungen hinzu.</p></div><div class="exs">';
+  var opH='';
+  if(S.ownplan&&S.ownplan.manual&&XE.dk===dk){
+    opH='<div class="card" style="margin-bottom:12px"><b>Dein Foto</b><p class="sub" style="margin:4px 0 8px">Trag die Uebungen von deinem Plan hier ein. Oben kannst du jederzeit zu einem anderen Tag wechseln.</p>'+(S.ownplan.url?'<img src="'+S.ownplan.url+'" style="max-width:100%;border-radius:12px;display:block">':'')+'<button type="button" class="btn sm" style="margin-top:10px" data-act="ownplanhide">Foto ausblenden</button></div>'
+  }
+  var n=s.ex.length,h=opH+'<div class="card xe-top"><b>Plan ändern</b><p class="sub" style="margin:2px 0 0">Tausche Übungen, ändere Sätze (höchstens 3) und Wiederholungen oder füge eigene Übungen hinzu.</p></div><div class="exs">';
   h+=s.ex.map(function(e,i){
     return '<div class="exc xec"><div class="ex-h"><b>'+(i+1)+'. '+esc(e.n)+'</b></div>'+
      '<div class="xe-r"><div class="xe-st" role="group" aria-label="Sätze"><button type="button" data-act="xesets" data-i="'+i+'" data-v="-1" aria-label="Ein Satz weniger"'+(e.sets<=1?' disabled':'')+'>−</button><span><b>'+e.sets+'</b> Sätze</span><button type="button" data-act="xesets" data-i="'+i+'" data-v="1" aria-label="Ein Satz mehr"'+(e.sets>=3?' disabled':'')+'>+</button></div>'+
@@ -3620,7 +3661,7 @@ function renderShop(){
    '<div class="shopstage"><div class="eg">'+eagle({tree:true})+'</div></div>'+
    '<div class="seg pad shopseg" role="tablist">'+EG_SLOTS.map(function(s){return '<button type="button" role="tab" class="'+(s[0]===slot?'on':'')+'" data-act="egslot" data-v="'+s[0]+'">'+s[1]+'</button>'}).join('')+'</div>'+
    (!isF&&cur!=='none'?'<div class="sw" role="group" aria-label="Farbe" style="margin:0 0 12px">'+EG_COL.map(function(c){return '<button type="button" data-act="egcol" data-v="'+c+'" style="background:'+c+'" class="'+(E.c[slot]===c?'on':'')+'" aria-label="Farbe '+c+'"></button>'}).join('')+'</div>':'')+
-   '<div class="sgrid">'+cards+'</div><p class="hint" style="margin-top:14px">Deine Mango wird automatisch gespeichert.</p>';
+   '<div class="sgrid">'+cards+'</div>';
 }
 
 /* ---------- Sheet ---------- */
@@ -3842,13 +3883,14 @@ function renderSheet(){
   }
   if(v==='settings'){
     var opt=function(act,ic,t,sm,extra){return '<button type="button" class="mopt" data-act="'+act+'"'+(extra||'')+'>'+ic+'<div><b>'+t+'</b><small>'+sm+'</small></div></button>'};
+    h+='<div class="setsec">Profil</div><section class="card" style="display:flex;gap:14px;align-items:center"><label for="avatarfile" style="cursor:pointer;flex:none"><div style="width:60px;height:60px;border-radius:50%;background:'+(S.p.photo?'transparent':'var(--grad)')+';display:grid;place-items:center;overflow:hidden">'+(S.p.photo?'<img src="'+S.p.photo+'" alt="Profilbild" style="width:100%;height:100%;object-fit:cover">':'<span style="color:var(--accent-ink);font-weight:700;font-size:1.3rem">'+esc((S.p.uname||'?').slice(0,1).toUpperCase())+'</span>')+'</div></label><input id="avatarfile" type="file" accept="image/*" hidden><div style="flex:1;min-width:0"><input class="text" id="pname" maxlength="24" autocomplete="off" placeholder="Dein Name" value="'+esc(S.p.uname||'')+'" style="margin-bottom:6px"><p class="sub" style="margin:0">Profilbild siehst nur du und, wenn du welche hinzufügst, deine Freunde – nicht die Rangliste mit allen.</p></div></section><div class="menu">'+opt('edit',I.gear,'Ernährungs-App-Angaben ändern','Ziel, Gewicht, Aktivität und mehr neu beantworten')+'</div>';
     h+='<div class="setsec">Aussehen</div><div class="seg pad" role="tablist">'+[['dark','Dunkel'],['light','Hell'],['auto','Automatisch']].map(function(x){return '<button type="button" role="tab" class="'+(S.theme===x[0]?'on':'')+'" data-act="settheme" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
     var fsOk=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen),fsOn=!!(document.fullscreenElement||document.webkitFullscreenElement),inst=window.matchMedia&&(matchMedia('(display-mode:fullscreen)').matches||matchMedia('(display-mode:standalone)').matches||window.navigator.standalone);
     h+='<div class="setsec">Bildschirm</div><div class="menu">'+(inst?'<p class="hint" style="margin:0">Die App läuft schon als installierte App im Vollbild.</p>':fsOk?opt('fstoggle',I.gear,fsOn?'Vollbild beenden':'Vollbild einschalten','Blendet Adressleiste und Menüs aus. Tippe zum Beenden hier oder wische vom Rand'):'<p class="hint" style="margin:0">Dein Browser kann kein Vollbild von der Seite aus. Für den ganzen Bildschirm: Im Browser-Menü „Zum Startbildschirm hinzufügen“ oder „App installieren“ wählen und die App von dort öffnen.</p>')+'</div>';
     h+='<div class="setsec">Hilfe</div><div class="menu">'+opt('guide',I.book,'Anleitung','So funktioniert die App und wo alles zu finden ist')+'</div>';
-    h+='<div class="setsec">Mein Konto</div><div class="menu">'+opt('edit',I.gear,'Angaben ändern','Ziel, Gewicht, Aktivität und mehr neu beantworten')+opt('customgoals',I.gear,'Eigene Ziele',(S.p.ovK>0||S.p.ovP>0||S.p.ovC>0||S.p.ovF>0)?'Angepasst. Tippe zum Ändern':'Automatisch berechnet')+opt('geoset',I.gear,'Standort',S.p.geo==='ja'?'Erlaubt. Tippe zum Ausschalten':'Aus. Tippe zum Erlauben')+opt('notifset',I.gear,'Erinnerungen',S.p.notif==='ja'?'An. Tippe zum Ausschalten':'Aus. Tippe zum Einschalten')+'</div>';
+    h+='<div class="setsec">Mein Konto</div><div class="menu">'+opt('customgoals',I.gear,'Eigene Ziele',(S.p.ovK>0||S.p.ovP>0||S.p.ovC>0||S.p.ovF>0)?'Angepasst. Tippe zum Ändern':'Automatisch berechnet')+opt('geoset',I.gear,'Standort',S.p.geo==='ja'?'Erlaubt. Tippe zum Ausschalten':'Aus. Tippe zum Erlauben')+opt('notifset',I.gear,'Erinnerungen',S.p.notif==='ja'?'An. Tippe zum Ausschalten':'Aus. Tippe zum Einschalten')+'</div>';
     h+='<div class="setsec">Pläne</div><div class="menu">'+opt('regenfood',I.dice,'Essensplan neu erstellen','6 neue Gerichte für heute')+opt('regentrain',I.dumbbell,sh.cT?'Wirklich neu erstellen? Nochmal tippen':'Trainingsplan neu erstellen','Baut den Plan aus deinen Antworten neu (zählt als Änderung)')+opt('edittrain',I.gear,'Trainingsfragen ändern','Ziel, Ort, Geräte, Wochenplan und mehr neu beantworten')+'</div>';
-    h+='<div class="setsec">Technik und Daten</div><div class="menu">'+opt('aitest',I.spark,'KI testen',sh.diag?esc(sh.diag):'Prüft, ob die KI antwortet, und zeigt den Grund, falls nicht')+opt('wipe',I.book,sh.confirm?'Wirklich alles löschen? Nochmal tippen':'Alle Daten löschen','Entfernt Profil, Tagebuch, Rezepte und Mango von diesem Gerät')+'</div>'+
+    h+='<div class="setsec">Technik und Daten</div><div class="menu">'+opt('aitest',I.spark,'KI testen',sh.diag?esc(sh.diag):'Prüft, ob die KI antwortet, und zeigt den Grund, falls nicht')+opt('exportdata',I.gear,'Daten exportieren','Sicherung als Datei herunterladen, zum Übertragen auf ein neues Handy')+'<label class="mopt" style="cursor:pointer" for="importfile">'+I.gear+'<div><b>Daten importieren</b><small>Eine zuvor exportierte Sicherung einspielen (ersetzt die Daten auf diesem Gerät)</small></div></label><input id="importfile" type="file" accept="application/json,.json" hidden>'+opt('wipe',I.book,sh.confirm?'Wirklich alles löschen? Nochmal tippen':'Alle Daten löschen','Entfernt Profil, Tagebuch, Rezepte und Mango von diesem Gerät')+'</div>'+
      '<div class="legal" style="margin-top:16px"><p><b>Datenschutz.</b> Deine Angaben, dein Tagebuch und deine Mango werden nur auf diesem Gerät gespeichert. Deine Fortschrittsfotos bleiben nur auf diesem Gerät und werden nie gesendet. Tagesgerichte, Essens-Assistent, Rekord-Rang und Barcode-Scan laufen ohne KI direkt in der App. Nur die optionalen KI-Funktionen (zum Beispiel das Wochenfazit) senden deine Eingaben zur Verarbeitung.</p><p><b>Hinweis.</b> Alle Werte sind Richtwerte und kein medizinischer Rat. Der Gesundheits-Score von 1 bis 100 ist eine Schätzung. Bei Erkrankungen, Allergien oder in der Schwangerschaft sprich mit deiner Ärztin oder deinem Arzt.</p></div>';
   }
   if(v==='scan'){h+='<div id="scanbox"></div>'}
@@ -4137,6 +4179,24 @@ function drawToData(src,sw,sh,maxW){
   var cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(src,0,0,cv.width,cv.height);
   return {cv:cv,data:cx.getImageData(0,0,cv.width,cv.height)};
 }
+function drawToDataRot(src,sw,sh,maxW,deg){
+  var sc=Math.min(1,maxW/sw),w=Math.round(sw*sc),h=Math.round(sh*sc),cv=document.createElement('canvas');
+  if(deg===90||deg===270){cv.width=h;cv.height=w}else{cv.width=w;cv.height=h}
+  var cx=cv.getContext('2d',{willReadFrequently:true});cx.save();
+  if(deg===90){cx.translate(cv.width,0);cx.rotate(Math.PI/2)}
+  else if(deg===270){cx.translate(0,cv.height);cx.rotate(-Math.PI/2)}
+  else if(deg===180){cx.translate(cv.width,cv.height);cx.rotate(Math.PI)}
+  cx.drawImage(src,0,0,w,h);cx.restore();
+  return {cv:cv,data:cx.getImageData(0,0,cv.width,cv.height)};
+}
+async function decodeAnyAngle(src,sw,sh,maxW,angles){
+  for(var ai=0;ai<angles.length;ai++){
+    var dg=angles[ai],d=dg===0?drawToData(src,sw,sh,maxW):drawToDataRot(src,sw,sh,maxW,dg);
+    var c=await bcDetectCanvas(d.cv);if(c)return c;
+    c=decodeEANImage(d.data);if(c)return c;
+  }
+  return null;
+}
 var bcDet=null;
 function bcDetector(){if(bcDet!==null)return bcDet;try{bcDet=window.BarcodeDetector?new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','qr_code']}):false}catch(e){try{bcDet=new BarcodeDetector()}catch(e2){bcDet=false}}return bcDet}
 async function bcDetectCanvas(src){
@@ -4149,7 +4209,7 @@ async function bcFromFile(file){
   try{bmp=await createImageBitmap(file)}catch(e){bmp=await new Promise(function(res,rej){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){res(im)};im.onerror=function(){rej()};im.src=u})}
   var w=bmp.width||bmp.naturalWidth,h=bmp.height||bmp.naturalHeight,widths=[1600,1100,700];
   for(var i=0;i<widths.length;i++){
-    var d=drawToData(bmp,w,h,widths[i]),c=await bcDetectCanvas(d.cv);if(c)return c;c=decodeEANImage(d.data);if(c)return c;
+    var c=await decodeAnyAngle(bmp,w,h,widths[i],[0,90,270,180]);if(c)return c;
   }
   return null;
 }
@@ -4258,7 +4318,7 @@ function scanBcFile(file,sh){
   sh.view='scan';sh.scan.status='busy';sh.scan.msg='Ich suche den Barcode im Foto …';renderSheet();
   bcFromFile(file).then(function(c){if(S.sheet!==sh)return;if(c)bcHandle(c);else{sh.scan.status='error';sh.scan.err='Ich konnte keinen Barcode im Foto lesen. Halte die Kamera näher und gerade, achte auf gutes Licht oder tippe die Nummer ein.';renderScan()}}).catch(function(){if(S.sheet!==sh)return;sh.scan.status='error';sh.scan.err='Das Foto konnte ich nicht öffnen.';renderScan()});
 }
-async function scanDetect(v){var c=await bcDetectCanvas(v);if(c)return c;var d=drawToData(v,v.videoWidth,v.videoHeight,900);return decodeEANImage(d.data)}
+async function scanDetect(v){return await decodeAnyAngle(v,v.videoWidth,v.videoHeight,900,[0,90,270])}
 function openFoodCam(){var sh=S.sheet;camOpen({title:'Foto vom Essen',facing:'environment',hint:'Halte den Teller gut sichtbar ins Bild.',onUse:function(f){scanFoodFile(f,sh)}})}
 function openBcCam(){var sh=S.sheet;camOpen({title:'Barcode scannen',facing:'environment',frame:true,hint:'Halte den Strichcode ruhig in den Rahmen. Er wird automatisch erkannt. Du kannst auch auslösen.',detect:scanDetect,onCode:function(c){if(S.sheet===sh)bcHandle(c)},onUse:function(f){scanBcFile(f,sh)}})}
 
@@ -4508,7 +4568,7 @@ function offHtml(sh,q){
   if(o.st==='busy')return '<p class="hint" style="margin-top:10px">Ich suche online nach „'+esc(o.q)+'“ …</p>';
   if(o.st==='err')return '<p class="hint" style="margin-top:10px">Online-Suche nicht möglich. Prüfe dein Internet und versuche es noch einmal.</p><button type="button" class="btn full" data-act="offsearch">Nochmal versuchen</button>';
   if(!o.list.length)return '<p class="hint" style="margin-top:10px">Online habe ich dazu nichts mit Nährwerten gefunden'+(o.corrected?' (auch nicht für „'+esc(o.corrected)+'“)':'')+'. Du kannst es als eigenes Essen anlegen.</p>';
-  return (o.corrected?'<p class="hint" style="margin:10px 0 2px">Meintest du „'+esc(o.corrected)+'“? Hier die Treffer dazu:</p>':'')+'<p class="hint" style="margin:12px 0 6px">Online gefunden (Open Food Facts, Werte pro 100 g laut Packung)</p><div class="list">'+o.list.map(function(f,i){return '<button type="button" class="row" data-act="pickoff" data-i="'+i+'"><div><b>'+esc(f.name)+'</b><small>'+fmt(f.k)+' kcal pro 100 g'+(f.u?' · Portion '+f.u+' g':'')+'</small></div><span style="margin-left:8px">'+scBadge(foodScore(f))+'</span></button>'}).join('')+'</div>';
+  return (o.corrected?'<p class="hint" style="margin:10px 0 2px">Meintest du „'+esc(o.corrected)+'“? Hier die Treffer dazu:</p>':'')+'<p class="hint" style="margin:12px 0 6px">Online gefunden (Open Food Facts, Werte pro 100 g laut Packung)</p><div class="list">'+o.list.map(function(f,i){return '<button type="button" class="row offrow" data-act="pickoff" data-i="'+i+'"><span class="offchk" aria-hidden="true">&#10003;</span><div class="offmain"><b>'+esc(f.name)+'</b><small>'+fmt(f.k)+' kcal'+(f.u?' · '+f.u+' g Portion':' pro 100 g')+'</small></div>'+scBadge(foodScore(f))+'<span class="offadd" aria-hidden="true">+</span></button>'}).join('')+'</div>';
 }
 function findItem(id){var ks=Object.keys(S.log);for(var i=0;i<ks.length;i++){var a=S.log[ks[i]];for(var j=0;j<a.length;j++)if(a[j].id===id)return a[j]}return null}
 /* Suche nach fertigen Gerichten und Rezepten */
@@ -5138,7 +5198,7 @@ function arDaysLeft(){var d=parseKey(S.arena.week),end=new Date(d.getFullYear(),
 function leagueBadge(i,sz){var L=LEAGUES[i];return '<span class="lgb" style="--lc:'+L.c+';--lc2:'+L.c2+';width:'+(sz||40)+'px;height:'+(sz||40)+'px"><b>'+(i+1)+'</b></span>'}
 
 /* ---------- Freunde: ganz ohne Server. Ein kurzer Code wird von Hand geteilt (WhatsApp, SMS, ...) ---------- */
-function frState(){if(!S.friends)S.friends={reg:null,list:[]};if(!S.friends.list)S.friends.list=[];if(!S.p.frid){S.p.frid=Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4);save()}return S.friends}
+function frState(){if(!S.friends)S.friends={reg:null,list:[]};if(!S.friends.list)S.friends.list=[];if(!S.friends.hist)S.friends.hist=[];if(!S.p.frid){S.p.frid=Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4);save()}return S.friends}
 function frToday(){return keyOf(today(0))}
 function frB64u(s){try{return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}catch(e){return ''}}
 function frB64d(s){try{s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))}catch(e){return null}}
@@ -5149,7 +5209,7 @@ function frMyStats(){
   return {kcal:Math.round(st.kcal||0),kcalGoal:Math.round(c.target||0),trainDone:trainDone,trainGoal:t.perWeek||t.daysPerWeek||0};
 }
 function frMyCode(){
-  var fr=frState(),st=frMyStats(),o={v:1,id:S.p.frid,n:(fr.reg||S.p.uname||'Ich').slice(0,20),d:frToday(),k:st.kcal,g:st.kcalGoal,t:st.trainDone?1:0,w:st.trainGoal};
+  var fr=frState(),st=frMyStats(),o={v:1,id:S.p.frid,n:(S.p.uname||'Ich').slice(0,20),d:frToday(),k:st.kcal,g:st.kcalGoal,t:st.trainDone?1:0,w:st.trainGoal};
   return 'MZ1-'+frB64u(JSON.stringify(o));
 }
 function frParseCode(code){
@@ -5172,13 +5232,21 @@ function frCopy(text,msg){
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast(msg||'Kopiert.')});return}}catch(e){}
   try{var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();document.execCommand('copy');document.body.removeChild(ta);toast(msg||'Kopiert.')}catch(e2){toast('Kopieren hat nicht geklappt. Markiere den Code von Hand.')}
 }
+function frRecordHist(code){
+  var fr=frState(),d=frToday();
+  fr.hist=(fr.hist||[]).filter(function(x){return x.d!==d});
+  fr.hist.unshift({d:d,code:code});
+  fr.hist=fr.hist.slice(0,8);
+  save();
+}
 async function frShareMyCode(){
   var code=frMyCode(),txt='Mein Mahlzeit-Code von heute:\n'+code+'\n\nFüg ihn bei dir unter „Freunde“ ein, dann siehst du meine Werte.';
+  frRecordHist(code);
   if(navigator.share){try{await navigator.share({text:txt});return}catch(e){if(e&&e.name==='AbortError')return}}
   frCopy(code,'Dein Code wurde kopiert. Schick ihn deinem Freund, zum Beispiel per WhatsApp.');
 }
 async function frEmojiShare(name,emoji){
-  var fr=frState(),txt=emoji+' von '+(fr.reg||S.p.uname||'mir')+'! (aus der Mahlzeit-App, für '+name+')';
+  var fr=frState(),txt=emoji+' von '+(S.p.uname||'mir')+'! (aus der Mahlzeit-App, für '+name+')';
   if(navigator.share){try{await navigator.share({text:txt});return}catch(e){if(e&&e.name==='AbortError')return}}
   frCopy(txt,'Nachricht kopiert, schick sie '+name+'.');
 }
@@ -5188,6 +5256,12 @@ function frDateLabel(d){
   return diff===1?'gestern':diff>1&&diff<30?'vor '+diff+' Tagen':'schon länger her';
 }
 var EMOJI_SEND=['💪','🔥','👏','😮','🧐','💤'];
+function weighReminderCard(){
+  var es=wEntries();if(!es.length)return '';var last=es[es.length-1].k;
+  var days=Math.round((today(0)-parseKey(last))/86400000);if(days<9)return '';
+  var wk=keyOf(today(0));if(S.p.wReminderWk===wk)return '';
+  return '<section class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>Schon '+days+' Tage her</b><br><small class="sub" style="margin:0">Du hast lange kein Gewicht eingetragen. Ein kurzer Check hilft, dein Ziel im Blick zu behalten.</small></div><button type="button" class="btn sm" data-act="wrdismiss">Okay</button></div></section>';
+}
 function friendsTodayCard(){
   var fr=S.friends;if(!fr||!fr.list||!fr.list.length)return '';
   var rows=fr.list.map(function(x){return '<div class="frmini"><b>'+esc(x.name)+'</b><small>'+x.kcal+' von '+x.kcalGoal+' kcal · '+(x.trainDone?'hat trainiert':'noch kein Training')+' · '+frDateLabel(x.d)+'</small></div>'}).join('');
@@ -5196,8 +5270,8 @@ function friendsTodayCard(){
 function friendsHtml(){
   var fr=frState();
   var h='<section class="card"><h3 style="margin:0 0 8px">Mit Freunden zusammen</h3><p class="sub" style="margin:0 0 12px">Ihr schickt euch gegenseitig einen kurzen Code, zum Beispiel per WhatsApp. Kein Server, keine Anmeldung – nur du entscheidest, wem du ihn schickst. Er enthält nur den heutigen Stand: Kalorien und ob trainiert wurde.</p>'+
-   '<div class="field" style="margin-top:0"><label for="fr-reg">Dein Name dafür</label><input class="text" id="fr-reg" data-fr="reg" maxlength="20" autocomplete="off" placeholder="'+esc(S.p.uname||'Dein Name')+'" value="'+esc(fr.reg||'')+'"></div>'+
-   '<button type="button" class="btn pri full" data-act="frshare">Meinen Code teilen</button></section>';
+   '<p class="sub" style="margin:0 0 12px">Du teilst deinen Code als <b>'+esc(S.p.uname||'Ich')+'</b>. Dein Profilbild sieht dabei nur du selbst, es wird nicht mitgeschickt.</p>'+
+   '<button type="button" class="btn pri full" data-act="frshare">Meinen Code teilen</button>'+(fr.hist&&fr.hist.length?('<details style="margin-top:10px"><summary style="cursor:pointer;color:var(--muted)">Verlauf deiner letzten Codes ('+fr.hist.length+')</summary>'+fr.hist.map(function(x,i){return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px"><small>'+frDateLabel(x.d)+'</small><button type="button" class="btn sm" data-act="frhistcopy" data-i="'+i+'">Kopieren</button></div>'}).join('')+'</details>'):'')+'</section>';
   h+='<section class="card"><h3 style="margin:0 0 8px">Freundescode einfügen</h3>'+
    (fr.addErr?'<p class="hint" style="color:var(--over)">'+esc(fr.addErr)+'</p>':'')+
    '<div class="field" style="margin-top:0"><input class="text" id="fr-add" autocomplete="off" placeholder="MZ1-…"></div>'+
@@ -6685,6 +6759,13 @@ function kbAnswer(l){
   return null;
 }
 
+var CITY_STOP={'der':1,'die':1,'das':1,'einen':1,'eine':1,'meiner':1,'meinem':1,'nähe':1,'naehe':1,'supermarkt':1,'der nähe':1};
+function extractCity(text){
+  var m=String(text||'').match(/\bin\s+([A-ZÄÖÜ][\wäöüÄÖÜß\-]{2,24})\b/);
+  if(!m)return null;
+  var w=m[1];if(CITY_STOP[w.toLowerCase()])return null;
+  return w;
+}
 function shopAsk(l){
   if(/(gegessen|gegessen|hatte ich|habe ich (gegessen|getrunken)|ich hatte|trage|eintragen)/.test(l))return false;
   var orte=/(supermarkt|super markt|discounter|diskonter|aldi|lidl|rewe|edeka|penny|netto|kaufland|norma|markt|laden|geschäft|geschaeft|einkaufen|einkauf|einkaufsladen|laden in der nähe|standort)/.test(l);
@@ -6699,11 +6780,21 @@ function botAnswer(text){
     if(l==='tom ist cool')return {antwort:'Ich schaue nach …',stats:true};
   var kb=kbAnswer(l);if(kb)return kb;
   if(shopAsk(l)){var itx0=botFindFoodIn(text),itemNm=itx0&&itx0.food?itx0.food.name:'';
+    var cityIn=extractCity(text);
+    if(cityIn)return {antwort:'Ich suche in '+cityIn+' …',cityShop:{city:cityIn,item:itemNm}};
     if(S.p.geo==='nein')return {antwort:'Der Standort ist bei dir ausgeschaltet. Schreib mir einfach den Namen deiner Stadt oder deines Orts, dann suche ich dort nach einem günstigen Supermarkt.',needCity:itemNm||true};
     return {antwort:'Ich suche einen günstigen Supermarkt in deiner Nähe …',shop:{item:itemNm}}}
   if(/^(hallo|hi|hey|yo|jo|sers|servus|moin|na du|na|grüß dich|grüß gott|guten (morgen|tag|abend)|was geht|wie geht'?s|wie läuft'?s)\b/.test(l)&&l.split(' ').length<5)return {antwort:'Hallo! Sag mir einfach, was du gegessen oder getrunken hast, zum Beispiel „2 Eier und eine Scheibe Vollkornbrot“. Ich trage es für dich ein.'};
   if(/^(danke|dankeschön|dankeschon|merci|super|mega|nice|top|passt|ok|okay|k|alles gut|cool|alles klar)\b/.test(l)&&l.split(' ').length<4)return {antwort:'Gern! Sag Bescheid, wenn du noch etwas gegessen hast.'};
   if(/hilfe|was kannst du|was kann ich dich|wie funktioniert/.test(l))return {antwort:'Das kann ich:\n• Essen und Getränke eintragen: „Ich hatte 2 Eier und 200 g Skyr" oder „einen Kaffee"\n• Fragen beantworten: „Wie viel Protein fehlt mir noch?", „Wie viele Kalorien habe ich noch?", „Wie viel habe ich getrunken?"\n• Essen bewerten: „Wie gesund ist Pizza?", „Kalorien von Banane"\n• Gerichte vorschlagen mit Rezept und Tipps: „Ich brauche ein veganes Abendessen“, „glutenfreies Frühstück“, „schnelles Mittagessen mit Tofu“, „Abendessen für 5 Personen ohne Fleisch“ (mit Mengen für alle), „noch eins“ für ein anderes\n• Tipps: „Gib mir Tipps“, „Tipps für Veganer“\n• Überblick: „Was habe ich heute gegessen?"\n• Rückgängig: „letzten Eintrag löschen"\n• Einkaufen: „Wo ist der günstigste Supermarkt in der Nähe?“ (nutzt kurz deinen Standort)\n• Fragen zu Haltung, Muskeln und Diät: „Meine Schultern hängen nach vorne“, „Wie baue ich Muskeln auf?“ (nach Studienlage, mit Übungen und benötigten Muskeln)\n• Menge verbessern: erst „Lachs“, dann „Lachs 150 g“, die Schätzung wird ersetzt\nIch bin kein KI-Chat, sondern ein fester Assistent mit vorgegebenen Antworten.'};
+  if(/^(bist du (eine? )?(ki|roboter|bot|echt|mensch)|wer bist du|wie heißt du|wie heisst du|bist du chatgpt|bist du claude)\b/.test(l))return {antwort:'Ich bin die Essens-KI dieser App - trotz des Namens keine echte KI, sondern ein fest einprogrammierter Assistent mit vorgegebenen Antworten, der dir beim Eintragen und bei Fragen rund ums Essen hilft. Ich laufe komplett auf deinem Gerät, nichts wird dafür irgendwohin geschickt.'};
+  if(/^(was machst du|was geht bei dir|und (bei )?dir\??$|wie läuft'?s bei dir)\b/.test(l))return {antwort:'Ich warte hier und helfe dir beim Eintragen. Sag mir einfach, was du gegessen oder getrunken hast, oder frag mich etwas.'};
+  if(/^(wie geht('?s| es dir)|alles (gut|klar) bei dir)\??$/.test(l)&&l.split(' ').length<6)return {antwort:'Mir geht es gut, danke der Nachfrage! Und bei dir - schon etwas gegessen, das ich eintragen soll?'};
+  if(/^(du bist (toll|super|gut|die beste|klasse|cool|nett)|mag dich|liebe dich|danke für (deine|die) hilfe|gute arbeit|weiter so)\b/.test(l))return {antwort:'Das freut mich, auch wenn ich nur ein Programm bin. Sag einfach Bescheid, wenn du noch etwas eintragen oder wissen willst.'};
+  if(/^(du bist (doof|blöd|nutzlos|schlecht|dumm)|das (nervt|klappt nicht|funktioniert nicht)|verstehst du (mich )?nicht|kannst du (nichts|gar nichts))\b/.test(l))return {antwort:'Tut mir leid, falls das gerade nicht geklappt hat. Ich bin nur ein einfacher, fest programmierter Assistent und verstehe nicht alles - probier es gern nochmal mit anderen Worten, oder schreib „Hilfe“ für eine Übersicht.'};
+  if(/^(tschüss|tschuess|bis später|bis bald|bis dann|gute nacht|muss (jetzt )?los|ciao|bye|auf wiedersehen)\b/.test(l)&&l.split(' ').length<5)return {antwort:'Bis bald! Ich bin da, wenn du wieder etwas eintragen oder nachfragen willst.'};
+  if(/^(witz|erzähl (mir )?(einen )?witz|sag was lustiges)\b/.test(l))return {antwort:'Ich bin eher für Kalorien als für Komik zuständig - aber hier: Warum isst der Buchhalter so gesund? Weil bei ihm jede Kalorie bilanziert wird. 😄 Und jetzt zurück zum Essen?'};
+
   if(/(rückgängig|letzten eintrag|letztes löschen|lösche.*(letzt|eintrag)|falsch eingetragen)/.test(l)){
     var key=keyOf(today(0)),arr=S.log[key]||[];if(!arr.length)return {antwort:'Heute ist noch nichts eingetragen, da gibt es nichts zu löschen.'};
     var last=arr.pop();save();return {antwort:'Okay, ich habe „'+last.name+'" wieder entfernt.'};
@@ -6784,7 +6875,10 @@ function onClick(e){
   case 'gquit':gMode='home';G=null;S.view='arena';save();render();window.scrollTo(0,0);break;
   case 'arview':S.arview=t.dataset.v;render();window.scrollTo(0,0);break;
   case 'bdclose':bdayClose();break;
+  case 'wrdismiss':S.p.wReminderWk=keyOf(today(0));save();render();break;
+  case 'exportdata':exportBackup();break;
   case 'frshare':frShareMyCode();break;
+  case 'frhistcopy':{var fr=frState(),hi=+t.dataset.i,hh=fr.hist&&fr.hist[hi];if(hh)frCopy(hh.code,'Code vom '+frDateLabel(hh.d)+' wurde wieder kopiert.');break}
   case 'fradd':{var av=document.getElementById('fr-add'),cv=av?av.value:'';frAddCode(cv);break}
   case 'frremove':if(window.confirm('Wirklich entfernen?'))frRemove(t.dataset.id);break;
   case 'fremoji':frEmojiShare(t.dataset.n,t.dataset.e);break;
@@ -6850,6 +6944,8 @@ function onClick(e){
   case 'tcustom':var cu=String(S.train.q||'').trim();if(cu){var av2=S.train.avoid||(S.train.avoid=[]);if(av2.indexOf(cu)<0)av2.push(cu);S.train.q='';save();updateAvoid();var ts=document.getElementById('tsearch');if(ts){ts.value='';ts.focus()}}break;
   case 'tnext':var tl=tqList(),tq2=tl[S.train.step];if(!tAnswered(tq2))break;if(S.train.exp==='anfaenger'&&S.train.days&&!S.train.auto)S.train.split=autoSplit();if(S.train.auto&&S.train.days)S.train.split=autoSplit2();if(S.train.step<tl.length-1){hopGo(function(){S.train.step++;save();render();window.scrollTo(0,0)});break}S.train.done=true;save();render();window.scrollTo(0,0);break;
   case 'tback':if(S.train.step>0){hopGo(function(){S.train.step--;save();render();window.scrollTo(0,0)},true);break}S.view='result';save();render();window.scrollTo(0,0);break;
+  case 'ownplanask':ownPlanAsk();break;
+  case 'ownplanhide':S.ownplan=null;break;
   case 'tedit':SPD=null;TRK.train=undefined;S.train.done=false;S.train.step=0;S.train.q='';save();render();window.scrollTo(0,0);break;
   case 'subscribe':toast('Bezahlen ist in dieser Version noch nicht möglich. Nutze den Code.');break;
   case 'redeem':if(sh){if(String(sh.pcode||'').trim()===PREMIUM_CODE){S.premium=true;save();closeSheet();toast('Premium ist freigeschaltet');render()}else{sh.pmsg='Der Code stimmt nicht. Prüfe ihn und versuche es noch einmal.';renderSheet();var pc=document.getElementById('pcode');if(pc)pc.focus()}}break;
@@ -6987,7 +7083,7 @@ function onInput(e){
   if(t.dataset&&t.dataset.lg){logInput(t);return}
   if(t.dataset&&t.dataset.rkf){S.rk[t.dataset.rkf]=t.value;if(S.rk.msg){S.rk.msg='';var nm=document.querySelector('.rkcard .note');if(nm)nm.remove()}return}
   if(t.dataset&&t.dataset.arf==='name'&&S.arena){S.arena.name=t.value.slice(0,16)||'Spieler';save();return}
-  if(t.dataset&&t.dataset.fr==='reg'){frState().reg=t.value.slice(0,20)||null;save();return}
+  if(t.id==='pname'){S.p.uname=t.value.slice(0,24);save();var pv=document.getElementById('pname-view');if(pv)pv.textContent=S.p.uname||'Dein Name';return}
   if(t.id==='tsearch'){S.train.q=t.value;updateAvoid();return}
   if(t.id==='egname'){S.eagle.name=t.value.slice(0,14);save();return}
   if(t.id==='pcode'&&S.sheet){S.sheet.pcode=t.value;if(S.sheet.pmsg){S.sheet.pmsg='';var nn=document.querySelector('#sheet .note');if(nn)nn.remove()}return}
@@ -7010,9 +7106,19 @@ function onInput(e){
 }
 app.addEventListener('click',onClick);
 sheetEl.addEventListener('click',function(e){if(e.target===sheetEl){closeSheet();return}onClick(e)});
+function avatarScale(file){
+  return new Promise(function(res,rej){
+    var fr=new FileReader();fr.onerror=function(){rej()};
+    fr.onload=function(){var im=new Image();im.onerror=function(){rej()};im.onload=function(){
+      var sz=240,s0=Math.min(im.width,im.height),sx=(im.width-s0)/2,sy=(im.height-s0)/2,c=document.createElement('canvas');c.width=sz;c.height=sz;
+      c.getContext('2d').drawImage(im,sx,sy,s0,s0,0,0,sz,sz);res(c.toDataURL('image/jpeg',.82))};im.src=fr.result};
+    fr.readAsDataURL(file);
+  });
+}
 app.addEventListener('change',function(ev){var tg=ev.target;if((tg.id==='phfile'||tg.id==='phgal')&&tg.files&&tg.files[0])phAdd(tg.files[0])});
 app.addEventListener('input',onInput);sheetEl.addEventListener('input',onInput);
-sheetEl.addEventListener('change',function(e){
+sheetEl.addEventListener('change',function(e){if(e.target&&e.target.id==='avatarfile'&&e.target.files&&e.target.files[0]){avatarScale(e.target.files[0]).then(function(u){S.p.photo=u;save();renderSheet()}).catch(function(){toast('Das Foto konnte ich nicht öffnen.')});return}
+  if(e.target&&e.target.id==='importfile'&&e.target.files&&e.target.files[0]){importBackupFile(e.target.files[0]);return}
   var tg=e.target;
   if((tg.id==='bcfile'||tg.id==='bcfileg')&&tg.files&&tg.files[0]){var bf=tg.files[0],bsh=S.sheet;if(bsh){bsh.scan.status='busy';bsh.scan.msg='Ich suche den Barcode im Foto …';renderScan();bcFromFile(bf).then(function(c){if(S.sheet!==bsh)return;if(c)bcHandle(c);else{bsh.scan.status='error';bsh.scan.err='Ich konnte keinen Barcode im Foto lesen. Halte die Kamera näher und gerade und achte auf gutes Licht.';renderScan()}}).catch(function(){if(S.sheet!==bsh)return;bsh.scan.status='error';bsh.scan.err='Das Foto konnte ich nicht öffnen.';renderScan()})}return}
   if((tg.id==='phfood'||tg.id==='phfoodg')&&tg.files&&tg.files[0]){var psh=S.sheet;photoThumb(tg.files[0]).then(function(u){if(S.sheet!==psh)return;psh.photo=u;psh.q='';psh.view='search';renderSheet()}).catch(function(){toast('Das Foto konnte ich nicht öffnen.')});return}
@@ -7073,10 +7179,82 @@ function egTick(){
 }
 window.__egTick=egTick;
 setInterval(egTick,250);
+
+/* ---------- Eigenen Trainingsplan per Foto einlesen (KI wenn verfuegbar, sonst selbst eintragen) ---------- */
+function ownPlanAsk(){
+  if(S.p.tpok){ownPlanGo();return}
+  var d=document.createElement('div');d.className='phask';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Eigenen Plan einlesen');
+  d.innerHTML='<div class="phask-box"><h3>Eigenen Plan einlesen?</h3><p>Mach ein Foto deines bestehenden Trainingsplans. Ist gerade eine KI verfuegbar, liest sie deinen Plan aus dem Foto aus und fragt nach, wenn etwas unklar war - dafuer wird nur dieses eine Foto an die KI geschickt. Ist keine KI verfuegbar, traegst du die Uebungen stattdessen kurz selbst ein, waehrend du dein Foto daneben siehst.</p><div class="two"><button type="button" class="btn" id="tpno">Nicht jetzt</button><button type="button" class="btn pri" id="tpyes">Verstanden</button></div></div>';
+  document.body.appendChild(d);
+  function end(){if(d.parentNode)d.parentNode.removeChild(d)}
+  d.querySelector('#tpno').onclick=end;
+  d.querySelector('#tpyes').onclick=function(){S.p.tpok=true;save();end();ownPlanGo()};
+  d.querySelector('#tpyes').focus();
+}
+function ownPlanGo(){
+  camOpen({title:'Trainingsplan fotografieren',facing:'environment',hint:'Halte den ganzen Plan gut lesbar und moeglichst gerade ins Bild.',onUse:ownPlanUse});
+}
+function normOwnPlan(o){
+  if(!o||!Array.isArray(o.tage))return null;
+  var tage=[];
+  o.tage.forEach(function(t){
+    if(!t||!Array.isArray(t.uebungen))return;
+    var ex=[];
+    t.uebungen.forEach(function(e){
+      if(!e||!e.name)return;var nm=String(e.name).trim().slice(0,60);if(!nm)return;
+      ex.push({n:nm,m:'custom',sets:clamp(Math.round(+e.sets||3),1,6),wdh:String(e.wdh||'8-12').slice(0,16),rir:2,pause:clamp(Math.round(+e.pause||90),20,300),tempo:'',tipp:'',warum:''});
+    });
+    if(ex.length)tage.push({titel:String(t.titel||'').trim().slice(0,40)||('Tag '+(tage.length+1)),ex:ex});
+  });
+  if(!tage.length)return null;
+  return {tage:tage,unklar:Array.isArray(o.unklar)?o.unklar.filter(function(x){return typeof x==='string'&&x.trim()}).slice(0,6):[]};
+}
+function ownPlanEnsurePlan(){
+  if(!S.tplan)S.tplan={start:keyOf(today(0)),sig:sigOf(),sessions:{},ov:null,ts:Date.now()};
+  return S.tplan;
+}
+function ownPlanApply(norm){
+  var days=trainDays();
+  if(!days.length){S.ownplan={busy:false,err:'Waehle zuerst unter „Antworten aendern“ deine Trainingstage aus, dann kannst du deinen Plan einlesen.'};render();return}
+  var pl=ownPlanEnsurePlan(),usedMore=norm.tage.length>days.length;
+  norm.tage.forEach(function(t,i){
+    if(i>=days.length)return;
+    var dk=days[i],s={d:dk,titel:t.titel,fokus:'Aus deinem eigenen Plan uebernommen.',warm:['3 bis 5 Minuten lockeres Bewegen (Gehen, Armkreisen, Hueftkreisen)','1 leichter Aufwaermsatz der ersten Uebung'],ex:t.ex,cardio:null,cool:'Ruhig auslaufen und kurz dehnen.'};
+    s.min=sessMin(s);s.kcal=sessKcal(s);pl.sessions[dk]=s;
+  });
+  pl.sig=sigOf();if(!pl.ov)pl.ov=localOverview();
+  S.tview='home';save();
+  S.ownplan={busy:false,err:'',done:true,unklar:norm.unklar||[],more:usedMore?(norm.tage.length-days.length):0};
+  render();window.scrollTo(0,0);
+}
+function ownPlanManual(file){
+  var days=trainDays();
+  if(!days.length){S.ownplan={busy:false,err:'Waehle zuerst unter „Antworten aendern“ deine Trainingstage aus, dann kannst du deinen Plan eintragen.'};render();return}
+  var pl=ownPlanEnsurePlan();
+  days.forEach(function(dk){if(!pl.sessions[dk])pl.sessions[dk]={d:dk,titel:'',fokus:'Von dir selbst eingetragen.',warm:[],ex:[],cardio:null,cool:'',min:0,kcal:0}});
+  pl.sig=sigOf();if(!pl.ov)pl.ov=localOverview();
+  var url='';try{url=URL.createObjectURL(file)}catch(e){}
+  S.ownplan={busy:false,err:'',manual:true,url:url};
+  XE.dk=days[0];XE.pick=null;S.tday=days[0];
+  S.tview='home';save();render();window.scrollTo(0,0);
+}
+async function ownPlanUse(file){
+  S.ownplan={busy:true,err:''};S.tview='home';render();
+  try{
+    var sample=await getSample();
+    if(sample){
+      var okImg=true;try{var lim=sample.limits&&await sample.limits();okImg=!lim||lim.images}catch(e2){}
+      if(okImg){
+        var prompt='Das ist ein Foto eines Trainingsplans (handschriftlich oder gedruckt). Lies ihn so genau wie moeglich ab. Antworte NUR mit JSON, ohne Erklaerung drumherum, genau in diesem Format: {"tage":[{"titel":"kurzer Titel, z. B. Push Day","uebungen":[{"name":"Uebungsname wie im Foto","sets":3,"wdh":"8-12","pause":90}]}],"unklar":["kurze Frage zu etwas, das nicht lesbar oder nicht eindeutig war"]}. Ein Eintrag pro Tag, der im Foto zu sehen ist. Ist eine Satz- oder Wiederholungszahl nicht lesbar, schaetze sinnvoll und nenne es kurz in "unklar". Erfinde keine Uebungen, die nicht im Foto stehen.';
+        var so={cache:false,images:[file]};if(sample.shim)so.mode='train';
+        var o=await sample.json(prompt,so),norm=normOwnPlan(o);
+        if(norm&&norm.tage.length){ownPlanApply(norm);return}
+      }
+    }
+  }catch(e3){}
+  ownPlanManual(file);
+}
 rgLoad();load();applyTheme();render();bdayCheck();setTimeout(function(){if(S.done)notifSync(false)},1500);
 })();
 
 </script>
-<script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>
-</body>
-</html>
